@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Orientación Vocacional</title>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f8;
+    margin:0;
+}
+.container{
+    max-width:900px;
+    margin:auto;
+    background:#fff;
+    padding:30px;
+    margin-top:30px;
+    border-radius:10px;
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+}
+h1{text-align:center;color:#1f2937}
+.question{margin-bottom:20px}
+.question h3{font-size:16px;color:#374151}
+label{
+    display:block;
+    background:#f1f5f9;
+    padding:10px;
+    border-radius:6px;
+    margin:6px 0;
+    cursor:pointer;
+}
+button{
+    width:100%;
+    padding:15px;
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+}
+button:hover{background:#1d4ed8}
+#resultado{
+    display:none;
+    margin-top:30px;
+    padding:25px;
+    background:#ecfeff;
+    border-left:6px solid #06b6d4;
+    border-radius:8px;
+}
+#resultado h2{margin-top:0}
+
+/* ====== RESPONSIVE PARA CELULARES ====== */
+@media (max-width: 768px) {
+
+    body {
+        background: #f4f6f8;
+    }
+
+    .container {
+        width: 95%;
+        padding: 20px;
+        margin-top: 15px;
+        border-radius: 8px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .question h3 {
+        font-size: 15px;
+    }
+
+    label {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    button {
+        font-size: 15px;
+        padding: 14px;
+    }
+
+    #resultado {
+        padding: 20px;
+    }
+
+    #resultado h2 {
+        font-size: 18px;
+    }
+
+    #resultado h3 {
+        font-size: 16px;
+    }
+
+    #resultado p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+}
+
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>Test de Orientación Vocacional</h1>
+
+<form id="test">
+
+<!-- 20 PREGUNTAS -->
+<script>
+const preguntas = [
+"¿Te gusta usar computadoras o tecnología?",
+"¿Prefieres organizar personas o recursos?",
+"¿Te interesa ayudar a otras personas?",
+"¿Te gusta trabajar con números?",
+"¿Te interesa crear cosas nuevas?",
+"¿Te gusta resolver problemas difíciles?",
+"¿Prefieres trabajar en equipo?",
+"¿Te interesa el cuidado del medio ambiente?",
+"¿Te gusta comunicar ideas?",
+"¿Te imaginas creando tu propio negocio?",
+"¿Te interesa la seguridad digital?",
+"¿Te gusta diseñar o animar?",
+"¿Te interesa enseñar a otros?",
+"¿Te gustaría trabajar con viajes o turismo?",
+"¿Te interesa analizar datos?",
+"¿Te gusta liderar proyectos?",
+"¿Te interesa la psicología?",
+"¿Te gustaría trabajar en empresas?",
+"¿Te interesa la tecnología educativa?",
+"¿Te gustaría trabajar en contacto con la naturaleza?"
+];
+
+const opciones = `
+<label><input type="radio" value="software"> Sí</label>
+<label><input type="radio" value="administracion"> Más o menos</label>
+<label><input type="radio" value="social"> No mucho</label>
+`;
+
+document.write(preguntas.map((p,i)=>`
+<div class="question">
+<h3>${i+1}. ${p}</h3>
+${opciones.replace(/name=""/g,`name="q${i}"`)}
+</div>
+`).join(""));
+</script>
+
+<button type="button" onclick="calcular()">Ver resultado</button>
+</form>
+
+<div id="resultado">
+<h2 id="area"></h2>
+<h3 id="profesion"></h3>
+<p id="mensaje"></p>
+<button onclick="guardarImagen()">Guardar resultado en JPG</button>
+</div>
+
+</div>
+
+<script>
+function calcular(){
+    let radios=document.querySelectorAll("input[type=radio]:checked");
+    if(radios.length<20){
+        alert("Responde todas las preguntas");
+        return;
+    }
+
+    let puntos={
+        software:0,
+        administracion:0,
+        social:0
+    };
+
+    radios.forEach(r=>puntos[r.value]++);
+
+    let ganador=Object.keys(puntos).reduce((a,b)=>puntos[a]>puntos[b]?a:b);
+
+    let area="", profesion="", mensaje="";
+
+    if(ganador==="software"){
+        area="Ingeniería y Tecnología";
+        profesion="Ingeniería en Desarrollo de Software";
+        mensaje="Esta profesión tiene alta demanda laboral, permite crear soluciones tecnológicas y ofrece crecimiento constante. Si te gusta la tecnología y resolver problemas, esta carrera puede ser tu mejor elección.";
+    }
+
+    if(ganador==="administracion"){
+        area="Económico–Administrativas";
+        profesion="Administración de Negocios";
+        mensaje="Esta carrera forma líderes capaces de dirigir empresas y proyectos. Ofrece estabilidad, oportunidades de emprendimiento y desarrollo profesional continuo.";
+    }
+
+    if(ganador==="social"){
+        area="Ciencias Sociales y Humanidades";
+        profesion="Psicología Organizacional";
+        mensaje="Esta profesión te permite ayudar a las personas, mejorar ambientes laborales y generar impacto social positivo. Ideal si tienes empatía y vocación de servicio.";
+    }
+
+    document.getElementById("area").innerText="Área recomendada: "+area;
+    document.getElementById("profesion").innerText="Profesión ideal: "+profesion;
+    document.getElementById("mensaje").innerText=mensaje;
+    document.getElementById("resultado").style.display="block";
+}
+
+function guardarImagen(){
+    html2canvas(document.getElementById("resultado")).then(canvas=>{
+        let link=document.createElement("a");
+        link.download="resultado_vocacional.jpg";
+        link.href=canvas.toDataURL("image/jpeg");
+        link.click();
+    });
+}
+</script>
+
+</body>
+</html>
